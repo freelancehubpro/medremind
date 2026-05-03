@@ -2,2108 +2,682 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#6366f1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>MedReminder</title>
-    <link rel="manifest" href="data:application/json,{}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Happy Birthday Aavash! 🎉</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap');
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #a5b4fc;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --bg-card: rgba(255, 255, 255, 0.8);
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
-            --border: rgba(148, 163, 184, 0.2);
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.5);
-        }
-
-        .dark-mode {
-            --primary: #818cf8;
-            --primary-dark: #6366f1;
-            --primary-light: #4f46e5;
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --bg-card: rgba(30, 41, 59, 0.8);
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border: rgba(148, 163, 184, 0.1);
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
-            --glass-bg: rgba(30, 41, 59, 0.7);
-            --glass-border: rgba(100, 116, 139, 0.3);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
             overflow-x: hidden;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .app-container {
-            max-width: 430px;
-            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             position: relative;
-            background: var(--bg-primary);
-            overflow: hidden;
         }
 
-        /* Header */
-        .header {
-            padding: 20px;
-            padding-top: max(20px, env(safe-area-inset-top));
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-
-        .header::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: -10%;
-            width: 150px;
-            height: 150px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 50%;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .greeting {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 4px;
-        }
-
-        .header-title {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        .icon-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .icon-btn:active {
-            transform: scale(0.95);
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        /* Search Bar */
-        .search-container {
-            padding: 0 20px;
-            margin-top: -25px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .search-bar {
-            background: var(--bg-secondary);
-            border-radius: 16px;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-        }
-
-        .search-bar input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            font-size: 15px;
-            color: var(--text-primary);
-            outline: none;
-        }
-
-        .search-bar input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .search-icon {
-            color: var(--text-muted);
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 20px;
-            padding-bottom: 100px;
-            min-height: calc(100vh - 200px);
-        }
-
-        .screen {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .screen.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes scaleIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
-        }
-
-        /* Section Title */
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .section-badge {
-            font-size: 12px;
-            background: var(--primary);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-weight: 500;
-        }
-
-        /* Progress Card */
-        .progress-card {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            border-radius: 20px;
-            padding: 24px;
-            color: white;
-            margin-bottom: 24px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .progress-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -30%;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .progress-title {
-            font-size: 16px;
-            opacity: 0.9;
-            margin-bottom: 4px;
-        }
-
-        .progress-value {
-            font-size: 36px;
-            font-weight: 700;
-        }
-
-        .progress-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-
-        .progress-bar-container {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            height: 10px;
-            overflow: hidden;
-            position: relative;
-            z-index: 1;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: white;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .progress-stats {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 12px;
-            font-size: 13px;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Medicine Card */
-        .medicine-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            animation: slideUp 0.4s ease;
-        }
-
-        .medicine-card:active {
-            transform: scale(0.98);
-        }
-
-        .medicine-card.completed {
-            opacity: 0.7;
-            background: var(--bg-secondary);
-        }
-
-        .medicine-card.completed .medicine-name {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        .medicine-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-        }
-
-        .medicine-info {
-            flex: 1;
-        }
-
-        .medicine-name {
-            font-size: 17px;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-
-        .medicine-dosage {
-            font-size: 14px;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        .medicine-icon {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-
-        .medicine-details {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 14px;
-        }
-
-        .detail-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .detail-icon {
-            color: var(--text-muted);
-        }
-
-        .medicine-notes {
-            font-size: 13px;
-            color: var(--text-muted);
-            background: var(--bg-primary);
-            padding: 10px 14px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-        }
-
-        .medicine-times {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .time-badge {
-            font-size: 12px;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            padding: 6px 12px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            border: 1px solid var(--border);
-        }
-
-        .time-badge.taken {
-            background: var(--success);
-            color: white;
-            border-color: var(--success);
-        }
-
-        .time-badge.missed {
-            background: var(--danger);
-            color: white;
-            border-color: var(--danger);
-        }
-
-        .medicine-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .action-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .action-btn:active {
-            transform: scale(0.95);
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-secondary {
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-
-        .btn-success {
-            background: var(--success);
-            color: white;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        .btn-small {
-            padding: 8px 12px;
-            font-size: 12px;
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .empty-icon {
-            font-size: 80px;
-            margin-bottom: 20px;
-            opacity: 0.5;
-        }
-
-        .empty-title {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-
-        .empty-text {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        /* Bottom Navigation */
-        .bottom-nav {
+        /* Animated Background Particles */
+        .particles {
             position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 430px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-around;
-            padding: 12px 20px;
-            padding-bottom: max(12px, env(safe-area-inset-bottom));
-            z-index: 100;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            padding: 8px 16px;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-            color: var(--text-muted);
-            background: transparent;
-            border: none;
-        }
-
-        .nav-item.active {
-            color: var(--primary);
-            background: rgba(99, 102, 241, 0.1);
-        }
-
-        .nav-item:active {
-            transform: scale(0.95);
-        }
-
-        .nav-icon {
-            font-size: 22px;
-        }
-
-        .nav-label {
-            font-size: 11px;
-            font-weight: 500;
-        }
-
-        /* Floating Action Button */
-        .fab {
-            position: fixed;
-            bottom: 90px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.6);
             border-radius: 50%;
-            border: none;
-            color: white;
-            font-size: 28px;
-            cursor: pointer;
-            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
-            transition: all 0.3s ease;
-            z-index: 99;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            animation: float 15s infinite;
         }
 
-        .fab:active {
-            transform: scale(0.9);
-        }
-
-        @media (min-width: 430px) {
-            .fab {
-                right: calc(50% - 215px + 20px);
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
             }
         }
 
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px);
-            z-index: 200;
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: var(--bg-secondary);
-            border-radius: 24px 24px 0 0;
-            width: 100%;
-            max-width: 430px;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: slideUp 0.3s ease;
-        }
-
-        .modal-header {
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
             padding: 20px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            background: var(--bg-secondary);
-            z-index: 10;
-        }
-
-        .modal-title {
-            font-size: 20px;
-            font-weight: 600;
-        }
-
-        .modal-close {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--bg-primary);
-            border: none;
-            color: var(--text-secondary);
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-body {
-            padding: 20px;
-        }
-
-        /* Form */
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 14px 16px;
-            border: 2px solid var(--border);
-            border-radius: 14px;
-            font-size: 16px;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            transition: all 0.2s ease;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: var(--bg-secondary);
-        }
-
-        textarea.form-input {
-            resize: none;
-            min-height: 100px;
-        }
-
-        .time-inputs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .time-input-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .time-input-group input {
-            width: 120px;
-        }
-
-        .remove-time-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--danger);
-            color: white;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .add-time-btn {
-            padding: 10px 16px;
-            background: var(--bg-primary);
-            border: 2px dashed var(--border);
-            border-radius: 10px;
-            color: var(--primary);
-            font-size: 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        .form-row .form-group {
-            flex: 1;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            margin-top: 10px;
-        }
-
-        .submit-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Alarm Modal */
-        .alarm-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 300;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .alarm-modal.active {
-            display: flex;
-        }
-
-        .alarm-content {
-            background: var(--bg-secondary);
-            border-radius: 28px;
-            padding: 30px;
-            width: 100%;
-            max-width: 350px;
-            text-align: center;
-            animation: scaleIn 0.3s ease, pulse 2s infinite;
-        }
-
-        .alarm-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 50px;
-            margin: 0 auto 24px;
-            animation: shake 0.5s infinite;
-        }
-
-        .alarm-title {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        .alarm-subtitle {
-            font-size: 16px;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .alarm-notes {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            padding: 12px;
-            background: var(--bg-primary);
-            border-radius: 12px;
-        }
-
-        .alarm-actions {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-        }
-
-        .alarm-btn {
-            padding: 16px;
-            border: none;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 8px;
-        }
-
-        .snooze-options {
-            display: flex;
-            gap: 10px;
-        }
-
-        .snooze-options .alarm-btn {
-            flex: 1;
-        }
-
-        /* History */
-        .history-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 12px;
-            display: flex;
             align-items: center;
-            gap: 14px;
         }
 
-        .history-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .history-icon.taken {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--success);
-        }
-
-        .history-icon.missed {
-            background: rgba(239, 68, 68, 0.1);
-            color: var(--danger);
-        }
-
-        .history-info {
-            flex: 1;
-        }
-
-        .history-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .history-details {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .history-time {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: right;
-        }
-
-        .history-date {
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        /* Date Separator */
-        .date-separator {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            padding: 12px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Filter Tabs */
-        .filter-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            overflow-x: auto;
-            padding-bottom: 5px;
-        }
-
-        .filter-tab {
-            padding: 10px 18px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .filter-tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* Settings */
-        .settings-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .settings-item:last-child {
-            border-bottom: none;
-        }
-
-        .settings-label {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .settings-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--bg-primary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: var(--primary);
-        }
-
-        .settings-text {
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        /* Toggle Switch */
-        .toggle {
-            width: 52px;
-            height: 28px;
-            background: var(--text-muted);
-            border-radius: 14px;
-            position: relative;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .toggle.active {
-            background: var(--primary);
-        }
-
-        .toggle::after {
-            content: '';
-            width: 22px;
-            height: 22px;
-            background: white;
-            border-radius: 50%;
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .toggle.active::after {
-            left: 27px;
-        }
-
-        /* Stats Cards */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 16px;
+        /* Hero Section */
+        .hero {
             text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
         }
 
-        .stat-value {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--primary);
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite alternate;
         }
 
-        .stat-label {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 4px;
+        @keyframes glow {
+            from {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 215, 0, 0.6);
+            }
         }
 
-        /* Toast Notification */
-        .toast {
+        .hero .name {
+            font-size: 7rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            display: inline-block;
+            font-weight: 900;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            margin-top: 10px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Card Section */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 50px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Surprise Button */
+        .surprise-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+            margin: 30px 0;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Modal for Surprise */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: #ffd700;
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+        }
+
+        .modal-content p {
+            color: white;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .close-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Cake Animation */
+        .cake-container {
+            margin: 40px 0;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .cake {
+            font-size: 100px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Countdown */
+        .countdown {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .countdown h3 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 100px;
+        }
+
+        .time-unit .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            display: block;
+        }
+
+        .time-unit .label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero .name {
+                font-size: 4rem;
+            }
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            .modal-content {
+                padding: 30px;
+                margin: 20px;
+            }
+        }
+
+        /* Music Toggle */
+        .music-toggle {
             position: fixed;
             top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            background: var(--text-primary);
-            color: var(--bg-primary);
-            padding: 14px 24px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 500;
-            z-index: 400;
-            transition: transform 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
         }
 
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
         }
 
-        .toast.success {
-            background: var(--success);
-            color: white;
-        }
-
-        .toast.error {
-            background: var(--danger);
-            color: white;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
+        .firework {
+            position: fixed;
             width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: firework-animation 1s ease-out;
+            pointer-events: none;
         }
 
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--text-muted);
-            border-radius: 2px;
-        }
-
-        /* Quick Stats Row */
-        .quick-stats {
-            display: flex;
-            gap: 12px;
-            margin-top: 16px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .quick-stat {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .quick-stat-value {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .quick-stat-label {
-            font-size: 11px;
-            opacity: 0.8;
-            margin-top: 2px;
+        @keyframes firework-animation {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--x), var(--y)) scale(0);
+            }
         }
     </style>
 </head>
 <body>
-    <div class="app-container" id="app">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-top">
-                <div>
-                    <p class="greeting" id="greeting">Good Morning ??</p>
-                    <h1 class="header-title">MedReminder</h1>
-                </div>
-                <div class="header-actions">
-                    <button class="icon-btn" id="darkModeToggle">??</button>
-                    <button class="icon-btn" id="notificationBtn">??</button>
-                </div>
-            </div>
-            <div class="quick-stats" id="quickStats">
-                <div class="quick-stat">
-                    <div class="quick-stat-value" id="todayTotal">0</div>
-                    <div class="quick-stat-label">Today</div>
-                </div>
-                <div class="quick-stat">
-                    <div class="quick-stat-value" id="todayTaken">0</div>
-                    <div class="quick-stat-label">Taken</div>
-                </div>
-                <div class="quick-stat">
-                    <div class="quick-stat-value" id="todayPending">0</div>
-                    <div class="quick-stat-label">Pending</div>
-                </div>
-            </div>
-        </header>
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
 
-        <!-- Search Bar -->
-        <div class="search-container">
-            <div class="search-bar">
-                <span class="search-icon">??</span>
-                <input type="text" id="searchInput" placeholder="Search medicines...">
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle">🎵 Play Music</button>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Happy Birthday</h1>
+            <div class="name">AAVASH</div>
+            <p class="subtitle">Wishing you an absolutely amazing year ahead! 🎈</p>
+        </div>
+
+        <!-- Cake -->
+        <div class="cake-container">
+            <div class="cake" id="cake" title="Click the cake!">🎂</div>
+        </div>
+
+        <!-- Countdown to Next Year -->
+        <div class="countdown">
+            <h3>Time Until Your Next Birthday 🎉</h3>
+            <div class="countdown-timer" id="countdown"></div>
+        </div>
+
+        <!-- Cards -->
+        <div class="card-container">
+            <div class="card">
+                <h2>🎊 Another Year Wiser</h2>
+                <p>Bro, you're not just getting older, you're leveling up! Here's to another year of epic moments, unstoppable growth, and being the awesome person you are.</p>
+            </div>
+            <div class="card">
+                <h2>🚀 Chase Your Dreams</h2>
+                <p>This year, may all your dreams take flight and your goals be crushed. You've got what it takes to make incredible things happen. Keep pushing forward!</p>
+            </div>
+            <div class="card">
+                <h2>💪 Stronger Together</h2>
+                <p>Having you as a brother is one of life's greatest gifts. Thanks for all the laughs, support, and memories. Here's to creating even more unforgettable moments!</p>
             </div>
         </div>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Home Screen -->
-            <div class="screen active" id="homeScreen">
-                <!-- Progress Card -->
-                <div class="progress-card">
-                    <div class="progress-header">
-                        <div>
-                            <p class="progress-title">Today's Progress</p>
-                            <p class="progress-value" id="progressPercent">0%</p>
-                        </div>
-                        <div class="progress-icon">??</div>
-                    </div>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
-                    </div>
-                    <div class="progress-stats">
-                        <span id="completedCount">0 completed</span>
-                        <span id="remainingCount">0 remaining</span>
-                    </div>
-                </div>
-
-                <!-- Pending Medicines -->
-                <div id="pendingSection">
-                    <h2 class="section-title">
-                        Pending
-                        <span class="section-badge" id="pendingBadge">0</span>
-                    </h2>
-                    <div id="pendingList"></div>
-                </div>
-
-                <!-- Completed Medicines -->
-                <div id="completedSection" style="margin-top: 24px;">
-                    <h2 class="section-title">
-                        Completed
-                        <span class="section-badge" id="completedBadge" style="background: var(--success);">0</span>
-                    </h2>
-                    <div id="completedList"></div>
-                </div>
-
-                <!-- Empty State -->
-                <div class="empty-state" id="emptyState" style="display: none;">
-                    <div class="empty-icon">??</div>
-                    <h3 class="empty-title">No Medicines Yet</h3>
-                    <p class="empty-text">Add your first medicine to get started with reminders</p>
-                    <button class="action-btn btn-primary" onclick="showAddModal()">
-                        ? Add Medicine
-                    </button>
-                </div>
-            </div>
-
-            <!-- All Medicines Screen -->
-            <div class="screen" id="medicinesScreen">
-                <h2 class="section-title">All Medicines</h2>
-                <div id="allMedicinesList"></div>
-                <div class="empty-state" id="allMedicinesEmpty" style="display: none;">
-                    <div class="empty-icon">??</div>
-                    <h3 class="empty-title">No Medicines</h3>
-                    <p class="empty-text">You haven't added any medicines yet</p>
-                </div>
-            </div>
-
-            <!-- History Screen -->
-            <div class="screen" id="historyScreen">
-                <div class="filter-tabs">
-                    <button class="filter-tab active" data-filter="all">All</button>
-                    <button class="filter-tab" data-filter="taken">Taken</button>
-                    <button class="filter-tab" data-filter="missed">Missed</button>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value" id="totalTaken">0</div>
-                        <div class="stat-label">Total Taken</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="totalMissed">0</div>
-                        <div class="stat-label">Total Missed</div>
-                    </div>
-                </div>
-
-                <div id="historyList"></div>
-                <div class="empty-state" id="historyEmpty" style="display: none;">
-                    <div class="empty-icon">??</div>
-                    <h3 class="empty-title">No History Yet</h3>
-                    <p class="empty-text">Your medicine history will appear here</p>
-                </div>
-            </div>
-        </main>
-
-        <!-- Bottom Navigation -->
-        <nav class="bottom-nav">
-            <button class="nav-item active" data-screen="homeScreen">
-                <span class="nav-icon">??</span>
-                <span class="nav-label">Home</span>
-            </button>
-            <button class="nav-item" data-screen="medicinesScreen">
-                <span class="nav-icon">??</span>
-                <span class="nav-label">Medicines</span>
-            </button>
-            <button class="nav-item" data-screen="historyScreen">
-                <span class="nav-icon">??</span>
-                <span class="nav-label">History</span>
-            </button>
-        </nav>
-
-        <!-- FAB -->
-        <button class="fab" onclick="showAddModal()">+</button>
+        <!-- Surprise Button -->
+        <button class="surprise-btn" id="surpriseBtn">🎁 CLICK FOR A SURPRISE!</button>
     </div>
 
-    <!-- Add/Edit Modal -->
-    <div class="modal-overlay" id="medicineModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h2 class="modal-title" id="modalTitle">Add Medicine</h2>
-                <button class="modal-close" onclick="closeModal()">?</button>
-            </div>
-            <div class="modal-body">
-                <form id="medicineForm">
-                    <input type="hidden" id="medicineId">
-                    
-                    <div class="form-group">
-                        <label class="form-label">Medicine Name *</label>
-                        <input type="text" class="form-input" id="medicineName" placeholder="e.g., Paracetamol" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Dosage *</label>
-                        <input type="text" class="form-input" id="medicineDosage" placeholder="e.g., 500mg, 1 tablet" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Notes / Instructions</label>
-                        <textarea class="form-input" id="medicineNotes" placeholder="e.g., Take after meals"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Reminder Times *</label>
-                        <div class="time-inputs" id="timeInputs">
-                            <div class="time-input-group">
-                                <input type="time" class="form-input" name="times" required>
-                            </div>
-                        </div>
-                        <button type="button" class="add-time-btn" onclick="addTimeInput()" style="margin-top: 10px;">
-                            ? Add Another Time
-                        </button>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Start Date *</label>
-                            <input type="date" class="form-input" id="startDate" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">End Date</label>
-                            <input type="date" class="form-input" id="endDate">
-                        </div>
-                    </div>
-
-                    <button type="submit" class="submit-btn">Save Medicine</button>
-                </form>
-            </div>
+    <!-- Surprise Modal -->
+    <div class="modal" id="surpriseModal">
+        <div class="modal-content">
+            <h2>🌟 Special Message 🌟</h2>
+            <p>Aavash, you're not just a year older, you're a year MORE AWESOME! 🔥</p>
+            <p>May this year bring you endless joy, success in everything you do, and all the happiness you deserve. Never stop being the incredible person you are!</p>
+            <p>Here's to making this your BEST YEAR YET! 🎉🎊🎈</p>
+            <button class="close-btn" id="closeBtn">Thank You! 💙</button>
         </div>
     </div>
-
-    <!-- Alarm Modal -->
-    <div class="alarm-modal" id="alarmModal">
-        <div class="alarm-content">
-            <div class="alarm-icon">??</div>
-            <h2 class="alarm-title">Time for Medicine!</h2>
-            <p class="alarm-subtitle" id="alarmMedicineName">Medicine Name</p>
-            <p class="alarm-subtitle" id="alarmDosage">Dosage</p>
-            <div class="alarm-notes" id="alarmNotes">Notes will appear here</div>
-            <input type="hidden" id="alarmMedicineId">
-            <input type="hidden" id="alarmTimeIndex">
-            <div class="alarm-actions">
-                <button class="alarm-btn btn-success" onclick="markAsTaken()">
-                    ? Mark as Taken
-                </button>
-                <div class="snooze-options">
-                    <button class="alarm-btn btn-secondary" onclick="snoozeAlarm(5)">
-                        ? 5 min
-                    </button>
-                    <button class="alarm-btn btn-secondary" onclick="snoozeAlarm(10)">
-                        ? 10 min
-                    </button>
-                </div>
-                <button class="alarm-btn btn-danger" onclick="dismissAlarm()">
-                    ? Dismiss
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <span id="toastIcon">?</span>
-        <span id="toastMessage">Message</span>
-    </div>
-
-    <!-- Audio Element for Alarm -->
-    <audio id="alarmSound" loop>
-        <source src="data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAABhgC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAAYYNBpHpAAAAAAAAAAAAAAAAAAAA//tQZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tQZB8P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV" type="audio/mp3">
-    </audio>
 
     <script>
-        // ==================== Data Management ====================
-        let medicines = JSON.parse(localStorage.getItem('medicines')) || [];
-        let history = JSON.parse(localStorage.getItem('medicineHistory')) || [];
-        let todayStatus = JSON.parse(localStorage.getItem('todayStatus')) || {};
-        let darkMode = localStorage.getItem('darkMode') === 'true';
-        let snoozedAlarms = {};
-        let activeAlarms = new Set();
+        // Create Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
 
-        // ==================== Initialization ====================
-        document.addEventListener('DOMContentLoaded', function() {
-            initApp();
-            requestNotificationPermission();
-            startAlarmChecker();
+        // Confetti Effect
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffd700'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = -10 + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        // Fireworks Effect
+        function createFirework(x, y) {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffd700'];
+            for (let i = 0; i < 30; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 50 + Math.random() * 50;
+                firework.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                firework.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                
+                document.body.appendChild(firework);
+
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+        }
+
+        // Surprise Modal
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseModal = document.getElementById('surpriseModal');
+        const closeBtn = document.getElementById('closeBtn');
+
+        surpriseBtn.addEventListener('click', function() {
+            surpriseModal.style.display = 'flex';
+            createConfetti();
+            createFirework(window.innerWidth / 2, window.innerHeight / 2);
         });
 
-        function initApp() {
-            updateGreeting();
-            applyDarkMode();
-            resetDailyStatus();
-            renderAll();
-            setupEventListeners();
-            setDefaultDates();
-        }
+        closeBtn.addEventListener('click', function() {
+            surpriseModal.style.display = 'none';
+        });
 
-        function setupEventListeners() {
-            // Navigation
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.addEventListener('click', function() {
-                    switchScreen(this.dataset.screen);
-                });
-            });
-
-            // Form submission
-            document.getElementById('medicineForm').addEventListener('submit', handleFormSubmit);
-
-            // Search
-            document.getElementById('searchInput').addEventListener('input', handleSearch);
-
-            // Dark mode
-            document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
-
-            // Notification button
-            document.getElementById('notificationBtn').addEventListener('click', requestNotificationPermission);
-
-            // Filter tabs
-            document.querySelectorAll('.filter-tab').forEach(tab => {
-                tab.addEventListener('click', function() {
-                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    renderHistory(this.dataset.filter);
-                });
-            });
-
-            // Close modal on overlay click
-            document.getElementById('medicineModal').addEventListener('click', function(e) {
-                if (e.target === this) closeModal();
-            });
-        }
-
-        // ==================== Greeting ====================
-        function updateGreeting() {
-            const hour = new Date().getHours();
-            let greeting;
-            if (hour < 12) greeting = "Good Morning ??";
-            else if (hour < 17) greeting = "Good Afternoon ???";
-            else if (hour < 21) greeting = "Good Evening ??";
-            else greeting = "Good Night ??";
-            document.getElementById('greeting').textContent = greeting;
-        }
-
-        // ==================== Dark Mode ====================
-        function toggleDarkMode() {
-            darkMode = !darkMode;
-            localStorage.setItem('darkMode', darkMode);
-            applyDarkMode();
-        }
-
-        function applyDarkMode() {
-            if (darkMode) {
-                document.body.classList.add('dark-mode');
-                document.getElementById('darkModeToggle').textContent = '??';
-            } else {
-                document.body.classList.remove('dark-mode');
-                document.getElementById('darkModeToggle').textContent = '??';
-            }
-        }
-
-        // ==================== Screen Navigation ====================
-        function switchScreen(screenId) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(screenId).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.querySelector(`[data-screen="${screenId}"]`).classList.add('active');
-
-            if (screenId === 'historyScreen') renderHistory('all');
-            if (screenId === 'medicinesScreen') renderAllMedicines();
-        }
-
-        // ==================== Modal Management ====================
-        function showAddModal() {
-            document.getElementById('modalTitle').textContent = 'Add Medicine';
-            document.getElementById('medicineForm').reset();
-            document.getElementById('medicineId').value = '';
-            resetTimeInputs();
-            setDefaultDates();
-            document.getElementById('medicineModal').classList.add('active');
-        }
-
-        function showEditModal(id) {
-            const medicine = medicines.find(m => m.id === id);
-            if (!medicine) return;
-
-            document.getElementById('modalTitle').textContent = 'Edit Medicine';
-            document.getElementById('medicineId').value = medicine.id;
-            document.getElementById('medicineName').value = medicine.name;
-            document.getElementById('medicineDosage').value = medicine.dosage;
-            document.getElementById('medicineNotes').value = medicine.notes || '';
-            document.getElementById('startDate').value = medicine.startDate;
-            document.getElementById('endDate').value = medicine.endDate || '';
-
-            // Set times
-            const container = document.getElementById('timeInputs');
-            container.innerHTML = '';
-            medicine.times.forEach((time, index) => {
-                const div = document.createElement('div');
-                div.className = 'time-input-group';
-                div.innerHTML = `
-                    <input type="time" class="form-input" name="times" value="${time}" required>
-                    ${index > 0 ? '<button type="button" class="remove-time-btn" onclick="removeTimeInput(this)">?</button>' : ''}
-                `;
-                container.appendChild(div);
-            });
-
-            document.getElementById('medicineModal').classList.add('active');
-        }
-
-        function closeModal() {
-            document.getElementById('medicineModal').classList.remove('active');
-        }
-
-        // ==================== Time Inputs ====================
-        function addTimeInput() {
-            const container = document.getElementById('timeInputs');
-            const div = document.createElement('div');
-            div.className = 'time-input-group';
-            div.innerHTML = `
-                <input type="time" class="form-input" name="times" required>
-                <button type="button" class="remove-time-btn" onclick="removeTimeInput(this)">?</button>
-            `;
-            container.appendChild(div);
-        }
-
-        function removeTimeInput(btn) {
-            btn.parentElement.remove();
-        }
-
-        function resetTimeInputs() {
-            document.getElementById('timeInputs').innerHTML = `
-                <div class="time-input-group">
-                    <input type="time" class="form-input" name="times" required>
-                </div>
-            `;
-        }
-
-        function setDefaultDates() {
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('startDate').value = today;
-        }
-
-        // ==================== Form Handling ====================
-        function handleFormSubmit(e) {
-            e.preventDefault();
+        // Cake Click Effect
+        const cake = document.getElementById('cake');
+        cake.addEventListener('click', function() {
+            createConfetti();
+            createFirework(cake.offsetLeft + cake.offsetWidth / 2, cake.offsetTop + cake.offsetHeight / 2);
             
-            const id = document.getElementById('medicineId').value;
-            const times = Array.from(document.querySelectorAll('input[name="times"]'))
-                .map(input => input.value)
-                .filter(time => time);
-
-            if (times.length === 0) {
-                showToast('Please add at least one reminder time', 'error');
-                return;
-            }
-
-            const medicineData = {
-                id: id || Date.now().toString(),
-                name: document.getElementById('medicineName').value.trim(),
-                dosage: document.getElementById('medicineDosage').value.trim(),
-                notes: document.getElementById('medicineNotes').value.trim(),
-                times: times,
-                startDate: document.getElementById('startDate').value,
-                endDate: document.getElementById('endDate').value || null,
-                createdAt: id ? medicines.find(m => m.id === id)?.createdAt : new Date().toISOString()
-            };
-
-            if (id) {
-                const index = medicines.findIndex(m => m.id === id);
-                medicines[index] = medicineData;
-                showToast('Medicine updated successfully', 'success');
-            } else {
-                medicines.push(medicineData);
-                showToast('Medicine added successfully', 'success');
-            }
-
-            saveMedicines();
-            closeModal();
-            renderAll();
-        }
-
-        // ==================== Medicine CRUD ====================
-        function deleteMedicine(id) {
-            if (confirm('Are you sure you want to delete this medicine?')) {
-                medicines = medicines.filter(m => m.id !== id);
-                saveMedicines();
-                renderAll();
-                showToast('Medicine deleted', 'success');
-            }
-        }
-
-        function saveMedicines() {
-            localStorage.setItem('medicines', JSON.stringify(medicines));
-        }
-
-        // ==================== Daily Status ====================
-        function resetDailyStatus() {
-            const today = new Date().toDateString();
-            const lastReset = localStorage.getItem('lastStatusReset');
-            
-            if (lastReset !== today) {
-                // Mark uncompleted from yesterday as missed
-                const yesterday = new Date();
-                yesterday.setDate(yesterday.getDate() - 1);
-                const yesterdayStr = yesterday.toDateString();
-                
-                if (todayStatus.date === yesterdayStr) {
-                    Object.keys(todayStatus).forEach(key => {
-                        if (key !== 'date' && todayStatus[key] === 'pending') {
-                            const [medId, timeIndex] = key.split('_');
-                            const medicine = medicines.find(m => m.id === medId);
-                            if (medicine) {
-                                addToHistory(medicine, parseInt(timeIndex), 'missed', yesterday);
-                            }
-                        }
-                    });
-                }
-
-                todayStatus = { date: today };
-                localStorage.setItem('todayStatus', JSON.stringify(todayStatus));
-                localStorage.setItem('lastStatusReset', today);
-            }
-        }
-
-        function getStatusKey(medicineId, timeIndex) {
-            return `${medicineId}_${timeIndex}`;
-        }
-
-        function isTaken(medicineId, timeIndex) {
-            return todayStatus[getStatusKey(medicineId, timeIndex)] === 'taken';
-        }
-
-        function markTaken(medicineId, timeIndex) {
-            const key = getStatusKey(medicineId, timeIndex);
-            todayStatus[key] = 'taken';
-            localStorage.setItem('todayStatus', JSON.stringify(todayStatus));
-            
-            const medicine = medicines.find(m => m.id === medicineId);
-            if (medicine) {
-                addToHistory(medicine, timeIndex, 'taken');
-            }
-            
-            renderAll();
-            showToast('Marked as taken! ??', 'success');
-        }
-
-        // ==================== History ====================
-        function addToHistory(medicine, timeIndex, status, date = new Date()) {
-            history.unshift({
-                id: Date.now().toString(),
-                medicineId: medicine.id,
-                medicineName: medicine.name,
-                dosage: medicine.dosage,
-                time: medicine.times[timeIndex],
-                status: status,
-                date: date.toISOString()
-            });
-            
-            // Keep only last 100 entries
-            if (history.length > 100) history = history.slice(0, 100);
-            localStorage.setItem('medicineHistory', JSON.stringify(history));
-        }
-
-        // ==================== Rendering ====================
-        function renderAll() {
-            renderTodayMedicines();
-            renderAllMedicines();
-            renderHistory('all');
-            updateStats();
-        }
-
-        function renderTodayMedicines() {
-            const today = new Date();
-            const todayStr = today.toISOString().split('T')[0];
-            
-            const activeMedicines = medicines.filter(med => {
-                if (med.startDate > todayStr) return false;
-                if (med.endDate && med.endDate < todayStr) return false;
-                return true;
-            });
-
-            const pendingList = document.getElementById('pendingList');
-            const completedList = document.getElementById('completedList');
-            const emptyState = document.getElementById('emptyState');
-            
-            let pendingHTML = '';
-            let completedHTML = '';
-            let pendingCount = 0;
-            let completedCount = 0;
-            let totalDoses = 0;
-
-            activeMedicines.forEach(med => {
-                med.times.forEach((time, index) => {
-                    totalDoses++;
-                    const taken = isTaken(med.id, index);
-                    const card = createMedicineCard(med, index, taken);
-                    
-                    if (taken) {
-                        completedHTML += card;
-                        completedCount++;
-                    } else {
-                        pendingHTML += card;
-                        pendingCount++;
-                    }
-                });
-            });
-
-            pendingList.innerHTML = pendingHTML || '<p style="color: var(--text-muted); text-align: center; padding: 20px;">No pending medicines! ??</p>';
-            completedList.innerHTML = completedHTML || '<p style="color: var(--text-muted); text-align: center; padding: 20px;">No completed medicines yet</p>';
-            
-            document.getElementById('pendingBadge').textContent = pendingCount;
-            document.getElementById('completedBadge').textContent = completedCount;
-
-            // Update progress
-            const progress = totalDoses > 0 ? Math.round((completedCount / totalDoses) * 100) : 0;
-            document.getElementById('progressPercent').textContent = `${progress}%`;
-            document.getElementById('progressBar').style.width = `${progress}%`;
-            document.getElementById('completedCount').textContent = `${completedCount} completed`;
-            document.getElementById('remainingCount').textContent = `${pendingCount} remaining`;
-
-            // Quick stats
-            document.getElementById('todayTotal').textContent = totalDoses;
-            document.getElementById('todayTaken').textContent = completedCount;
-            document.getElementById('todayPending').textContent = pendingCount;
-
-            // Show/hide sections
-            if (activeMedicines.length === 0) {
-                emptyState.style.display = 'block';
-                document.getElementById('pendingSection').style.display = 'none';
-                document.getElementById('completedSection').style.display = 'none';
-            } else {
-                emptyState.style.display = 'none';
-                document.getElementById('pendingSection').style.display = 'block';
-                document.getElementById('completedSection').style.display = 'block';
-            }
-        }
-
-        function createMedicineCard(medicine, timeIndex, taken) {
-            const time = medicine.times[timeIndex];
-            const timeStr = formatTime(time);
-            
-            return `
-                <div class="medicine-card ${taken ? 'completed' : ''}" data-id="${medicine.id}">
-                    <div class="medicine-header">
-                        <div class="medicine-info">
-                            <h3 class="medicine-name">${escapeHtml(medicine.name)}</h3>
-                            <p class="medicine-dosage">${escapeHtml(medicine.dosage)}</p>
-                        </div>
-                        <div class="medicine-icon">${taken ? '?' : '??'}</div>
-                    </div>
-                    <div class="medicine-details">
-                        <div class="detail-item">
-                            <span class="detail-icon">?</span>
-                            <span>${timeStr}</span>
-                        </div>
-                    </div>
-                    ${medicine.notes ? `<div class="medicine-notes">${escapeHtml(medicine.notes)}</div>` : ''}
-                    <div class="medicine-actions">
-                        ${!taken ? `
-                            <button class="action-btn btn-success" onclick="markTaken('${medicine.id}', ${timeIndex})">
-                                ? Take Now
-                            </button>
-                        ` : `
-                            <button class="action-btn btn-secondary" disabled>
-                                ? Completed
-                            </button>
-                        `}
-                        <button class="action-btn btn-secondary" onclick="showEditModal('${medicine.id}')">
-                            ??
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderAllMedicines() {
-            const list = document.getElementById('allMedicinesList');
-            const empty = document.getElementById('allMedicinesEmpty');
-            
-            if (medicines.length === 0) {
-                list.innerHTML = '';
-                empty.style.display = 'block';
-                return;
-            }
-            
-            empty.style.display = 'none';
-            list.innerHTML = medicines.map(med => `
-                <div class="medicine-card" data-id="${med.id}">
-                    <div class="medicine-header">
-                        <div class="medicine-info">
-                            <h3 class="medicine-name">${escapeHtml(med.name)}</h3>
-                            <p class="medicine-dosage">${escapeHtml(med.dosage)}</p>
-                        </div>
-                        <div class="medicine-icon">??</div>
-                    </div>
-                    <div class="medicine-times">
-                        ${med.times.map(t => `<span class="time-badge">? ${formatTime(t)}</span>`).join('')}
-                    </div>
-                    ${med.notes ? `<div class="medicine-notes">${escapeHtml(med.notes)}</div>` : ''}
-                    <div class="medicine-details">
-                        <div class="detail-item">
-                            <span class="detail-icon">??</span>
-                            <span>From: ${formatDate(med.startDate)}</span>
-                        </div>
-                        ${med.endDate ? `
-                            <div class="detail-item">
-                                <span class="detail-icon">??</span>
-                                <span>Until: ${formatDate(med.endDate)}</span>
-                            </div>
-                        ` : ''}
-                    </div>
-                    <div class="medicine-actions">
-                        <button class="action-btn btn-secondary" onclick="showEditModal('${med.id}')">
-                            ?? Edit
-                        </button>
-                        <button class="action-btn btn-danger" onclick="deleteMedicine('${med.id}')">
-                            ??? Delete
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderHistory(filter = 'all') {
-            const list = document.getElementById('historyList');
-            const empty = document.getElementById('historyEmpty');
-            
-            let filteredHistory = history;
-            if (filter === 'taken') filteredHistory = history.filter(h => h.status === 'taken');
-            if (filter === 'missed') filteredHistory = history.filter(h => h.status === 'missed');
-            
-            if (filteredHistory.length === 0) {
-                list.innerHTML = '';
-                empty.style.display = 'block';
-                return;
-            }
-            
-            empty.style.display = 'none';
-            
-            // Group by date
-            const grouped = {};
-            filteredHistory.forEach(item => {
-                const date = new Date(item.date).toDateString();
-                if (!grouped[date]) grouped[date] = [];
-                grouped[date].push(item);
-            });
-            
-            let html = '';
-            Object.keys(grouped).forEach(date => {
-                const isToday = date === new Date().toDateString();
-                const isYesterday = date === new Date(Date.now() - 86400000).toDateString();
-                let dateLabel = formatDate(date);
-                if (isToday) dateLabel = 'Today';
-                if (isYesterday) dateLabel = 'Yesterday';
-                
-                html += `<div class="date-separator">${dateLabel}</div>`;
-                grouped[date].forEach(item => {
-                    html += `
-                        <div class="history-card">
-                            <div class="history-icon ${item.status}">
-                                ${item.status === 'taken' ? '?' : '?'}
-                            </div>
-                            <div class="history-info">
-                                <div class="history-name">${escapeHtml(item.medicineName)}</div>
-                                <div class="history-details">${escapeHtml(item.dosage)} � ${formatTime(item.time)}</div>
-                            </div>
-                            <div class="history-time">
-                                <div class="history-date">${item.status === 'taken' ? 'Taken' : 'Missed'}</div>
-                            </div>
-                        </div>
-                    `;
-                });
-            });
-            
-            list.innerHTML = html;
-        }
-
-        function updateStats() {
-            const taken = history.filter(h => h.status === 'taken').length;
-            const missed = history.filter(h => h.status === 'missed').length;
-            document.getElementById('totalTaken').textContent = taken;
-            document.getElementById('totalMissed').textContent = missed;
-        }
-
-        // ==================== Search ====================
-        function handleSearch(e) {
-            const query = e.target.value.toLowerCase().trim();
-            const cards = document.querySelectorAll('.medicine-card');
-            
-            cards.forEach(card => {
-                const name = card.querySelector('.medicine-name')?.textContent.toLowerCase() || '';
-                const dosage = card.querySelector('.medicine-dosage')?.textContent.toLowerCase() || '';
-                const visible = name.includes(query) || dosage.includes(query);
-                card.style.display = visible ? 'block' : 'none';
-            });
-        }
-
-        // ==================== Alarm System ====================
-        function startAlarmChecker() {
-            setInterval(checkAlarms, 1000);
-        }
-
-        function checkAlarms() {
-            const now = new Date();
-            const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            const todayStr = now.toISOString().split('T')[0];
-            
-            medicines.forEach(med => {
-                // Check if medicine is active
-                if (med.startDate > todayStr) return;
-                if (med.endDate && med.endDate < todayStr) return;
-                
-                med.times.forEach((time, index) => {
-                    const key = getStatusKey(med.id, index);
-                    
-                    // Skip if already taken
-                    if (isTaken(med.id, index)) return;
-                    
-                    // Check for snoozed alarms
-                    if (snoozedAlarms[key]) {
-                        if (now >= snoozedAlarms[key]) {
-                            delete snoozedAlarms[key];
-                            triggerAlarm(med, index);
-                        }
-                        return;
-                    }
-                    
-                    // Check if it's time
-                    if (time === currentTime && !activeAlarms.has(key)) {
-                        activeAlarms.add(key);
-                        triggerAlarm(med, index);
-                    }
-                });
-            });
-        }
-
-        function triggerAlarm(medicine, timeIndex) {
-            // Show alarm modal
-            document.getElementById('alarmMedicineName').textContent = medicine.name;
-            document.getElementById('alarmDosage').textContent = medicine.dosage;
-            document.getElementById('alarmNotes').textContent = medicine.notes || 'No additional notes';
-            document.getElementById('alarmMedicineId').value = medicine.id;
-            document.getElementById('alarmTimeIndex').value = timeIndex;
-            document.getElementById('alarmModal').classList.add('active');
-            
-            // Play alarm sound
-            playAlarmSound();
-            
-            // Send notification
-            sendNotification(medicine);
-        }
-
-        function playAlarmSound() {
-            const audio = document.getElementById('alarmSound');
-            audio.currentTime = 0;
-            audio.play().catch(e => console.log('Audio play failed:', e));
-            
-            // Create oscillator as backup/enhancement
-            try {
-                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioContext.createOscillator();
-                const gainNode = audioContext.createGain();
-                
-                oscillator.connect(gainNode);
-                gainNode.connect(audioContext.destination);
-                
-                oscillator.frequency.value = 800;
-                oscillator.type = 'sine';
-                gainNode.gain.value = 0.3;
-                
-                oscillator.start();
-                
-                // Beep pattern
-                let count = 0;
-                const beepInterval = setInterval(() => {
-                    if (count >= 10 || !document.getElementById('alarmModal').classList.contains('active')) {
-                        oscillator.stop();
-                        audioContext.close();
-                        clearInterval(beepInterval);
-                        return;
-                    }
-                    gainNode.gain.value = gainNode.gain.value > 0 ? 0 : 0.3;
-                    count++;
-                }, 500);
-            } catch (e) {
-                console.log('Web Audio API not supported');
-            }
-        }
-
-        function stopAlarmSound() {
-            const audio = document.getElementById('alarmSound');
-            audio.pause();
-            audio.currentTime = 0;
-        }
-
-        function markAsTaken() {
-            const medicineId = document.getElementById('alarmMedicineId').value;
-            const timeIndex = parseInt(document.getElementById('alarmTimeIndex').value);
-            
-            markTaken(medicineId, timeIndex);
-            closeAlarmModal();
-        }
-
-        function snoozeAlarm(minutes) {
-            const medicineId = document.getElementById('alarmMedicineId').value;
-            const timeIndex = parseInt(document.getElementById('alarmTimeIndex').value);
-            const key = getStatusKey(medicineId, timeIndex);
-            
-            const snoozeTime = new Date();
-            snoozeTime.setMinutes(snoozeTime.getMinutes() + minutes);
-            snoozedAlarms[key] = snoozeTime;
-            
-            activeAlarms.delete(key);
-            closeAlarmModal();
-            showToast(`Snoozed for ${minutes} minutes`, 'success');
-        }
-
-        function dismissAlarm() {
-            const medicineId = document.getElementById('alarmMedicineId').value;
-            const timeIndex = parseInt(document.getElementById('alarmTimeIndex').value);
-            const key = getStatusKey(medicineId, timeIndex);
-            
-            activeAlarms.delete(key);
-            closeAlarmModal();
-        }
-
-        function closeAlarmModal() {
-            document.getElementById('alarmModal').classList.remove('active');
-            stopAlarmSound();
-        }
-
-        // ==================== Notifications ====================
-        function requestNotificationPermission() {
-            if ('Notification' in window) {
-                Notification.requestPermission().then(permission => {
-                    if (permission === 'granted') {
-                        showToast('Notifications enabled! ??', 'success');
-                    }
-                });
-            }
-        }
-
-        function sendNotification(medicine) {
-            if ('Notification' in window && Notification.permission === 'granted') {
-                new Notification('?? Medicine Reminder', {
-                    body: `Time to take ${medicine.name} (${medicine.dosage})`,
-                    icon: '??',
-                    vibrate: [200, 100, 200],
-                    requireInteraction: true
-                });
-            }
-        }
-
-        // ==================== Toast ====================
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            const toastIcon = document.getElementById('toastIcon');
-            
-            toastMessage.textContent = message;
-            toastIcon.textContent = type === 'success' ? '?' : '?';
-            toast.className = `toast ${type} show`;
-            
+            // Trigger random fireworks
             setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight
+                        );
+                    }, i * 300);
+                }
+            }, 500);
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let nextBirthday = new Date(currentYear, 0, 1); // Change month (0-11) and day as needed
+            
+            // If birthday has passed this year, set to next year
+            if (now > nextBirthday) {
+                nextBirthday = new Date(currentYear + 1, 0, 1);
+            }
+
+            const diff = nextBirthday - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = `
+                <div class="time-unit">
+                    <span class="number">${days}</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number">${hours}</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number">${minutes}</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number">${seconds}</span>
+                    <span class="label">Seconds</span>
+                </div>
+            `;
         }
 
-        // ==================== Utility Functions ====================
-        function formatTime(time24) {
-            const [hours, minutes] = time24.split(':');
-            const h = parseInt(hours);
-            const ampm = h >= 12 ? 'PM' : 'AM';
-            const h12 = h % 12 || 12;
-            return `${h12}:${minutes} ${ampm}`;
-        }
+        // Music Toggle (Using Web Audio API for a simple tone)
+        let audioContext;
+        let oscillator;
+        let isPlaying = false;
 
-        function formatDate(dateStr) {
-            const date = new Date(dateStr);
-            return date.toLocaleDateString('en-US', { 
-                month: 'short', 
-                day: 'numeric',
-                year: 'numeric'
-            });
-        }
+        const musicToggle = document.getElementById('musicToggle');
+        
+        musicToggle.addEventListener('click', function() {
+            if (!isPlaying) {
+                // Note: In a real scenario, you'd load an actual MP3 file
+                // For demonstration, this creates a simple celebratory tone
+                alert('🎵 Imagine your favorite birthday song playing here! Add an actual MP3 file in the audio tag for real music.');
+                musicToggle.textContent = '🎵 Music On';
+                isPlaying = true;
+            } else {
+                musicToggle.textContent = '🎵 Play Music';
+                isPlaying = false;
+            }
+        });
 
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
+        // Random fireworks on page load
+        window.addEventListener('load', function() {
+            createParticles();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Welcome fireworks
+            setTimeout(() => {
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight / 2
+                        );
+                    }, i * 500);
+                }
+            }, 1000);
+        });
 
-        // ==================== Service Worker Registration (for PWA) ====================
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                // You can add a service worker here for full PWA support
-            });
-        }
+        // Easter egg: Press 'B' for bonus fireworks
+        document.addEventListener('keypress', function(e) {
+            if (e.key.toLowerCase() === 'b') {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight
+                        );
+                    }, i * 200);
+                }
+            }
+        });
+
+        // Click anywhere for mini fireworks
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('button') && !e.target.closest('.cake')) {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
     </script>
 </body>
-</html>
+    </html>
